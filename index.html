@@ -1,14 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>MT Analyze — The fast way through a stack of SWIFT MT messages</title>
-  <meta name="description" content="Open-source desktop tool for analyzing SWIFT MT messages. Load any MT type into one table, see the ISO 15022 meaning of every field, and compare messages side by side.">
+  <title>MT Analyze — Eine App für SWIFT-Belege</title>
+  <meta name="description" content="MT Analyze ist eine App für SWIFT-Belege: Viele Nachrichten unterschiedlicher MT-Typen, harmonisiert in einer Tabelle.">
+  <meta name="author" content="Ralf Schwarz">
   <meta name="theme-color" content="#0b1220">
 
   <meta property="og:title" content="MT Analyze">
-  <meta property="og:description" content="The fast way through a stack of SWIFT MT messages.">
+  <meta property="og:description" content="Eine App für SWIFT-Belege.">
   <meta property="og:image" content="https://mtanalyze.com/gui.png">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mtanalyze.com">
@@ -16,6 +17,7 @@
   <meta name="robots" content="noindex, follow">
  
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1220'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' font-family='Inter,Arial' font-size='24' font-weight='700' fill='%2378b6ff' dominant-baseline='middle'%3EMT%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" type="application/atom+xml" title="MT Analyze Releases" href="https://github.com/mtanalyze/mtanalyze/releases.atom">
   <style>
     :root {
       --bg: #0b1220;
@@ -308,6 +310,16 @@
       .nav-links a:not(.gh) { display: none; }
     }
 
+    /* ------- tool links ------- */
+    .tool-links { margin: 32px 0 0; text-align: center; font-size: 15px; color: var(--fg-muted); }
+    .tool-meta { text-align: center; }
+
+    #vertrauen { scroll-margin-top: 90px; }
+
+    .ref-section.context { padding: 64px 0 56px; }
+
+    .trust-contact { margin: 32px 0 0; }
+
     /* ------- single quote ------- */
     .quote-section {
       padding: 8px 0 88px;
@@ -575,7 +587,7 @@
         <span>MT Analyze</span>
       </a>
       <nav class="nav-links">
-        <a href="https://central.sonatype.com/artifact/com.mtanalyze/mtanalyze">Maven Central</a>
+        <a class="gh" href="https://github.com/mtanalyze/mtanalyze">GitHub</a>
       </nav>
     </div>
   </header>
@@ -583,11 +595,14 @@
   <main>
     <section class="hero">
       <div class="container">
-        <h1>The fast way through a stack of <span class="accent">SWIFT MT messages</span>.</h1>
+        <h1>Eine App für <span class="accent">SWIFT-Belege</span>.</h1>
         <p class="tagline">
-          Open-source desktop tool for everyone working with SWIFT MT messages.
-          Load any mix of MT files into one harmonized entries table, read the ISO 15022 meaning
-          of every field, and compare messages side by side.
+          Zu einem Geschäft gehören oft viele SWIFT-Nachrichten. MT Analyze führt unterschiedliche MT-Typen
+          harmonisiert in einer Tabelle zusammen. Das erleichtert Ihrer Fachseite das Abgleichen, die Fehlersuche
+          und das Anpassen. Mit T+1 ab 2027 gewinnt das an Bedeutung.
+        </p>
+        <p class="meta">
+          Ein freies Tool von <a href="#vertrauen">Ralf Schwarz</a>, IT Consultant &ndash; Business Analyst für SWIFT und Wertpapier-Prozesse
         </p>
       </div>
     </section>
@@ -600,8 +615,8 @@
               <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/>
               <path d="M18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z"/>
             </svg>
-            <h3>Simplicity</h3>
-            <p>One window, one table, one click to detail.</p>
+            <h3>Schneller Überblick</h3>
+            <p>Viele Nachrichten, eine Tabelle, ein Klick zum Detail.</p>
           </li>
 
           <li class="tenet">
@@ -609,8 +624,8 @@
               <path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/>
               <path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>
             </svg>
-            <h3>ISO 15022 native</h3>
-            <p>Works directly with the ISO 15022 message model internally &mdash; messages are read with Prowide Core and shown without loss of information.</p>
+            <h3>Verständliche Felder</h3>
+            <p>Tooltips erläutern die Felder mit der Beschreibung aus ISO 15022.</p>
           </li>
 
           <li class="tenet">
@@ -620,18 +635,41 @@
               <line x1="3" y1="15" x2="21" y2="15"/>
               <line x1="9" y1="3" x2="9" y2="21"/>
             </svg>
-            <h3>Tabular overview</h3>
-            <p>Every message lands in one sortable, filterable table &mdash; click any row to open a full field-by-field detail view.</p>
+            <h3>Gezielte Auswertung</h3>
+            <p>Jeder Einzelposten steht in einer eigenen Zeile &ndash; zum Sortieren, Filtern und Kopieren nach Excel.</p>
           </li>
 
         </ul>
       </div>
     </section>
 
+    <section class="ref-section context">
+      <div class="container">
+        <h2>Nachrichten stehen nicht für sich</h2>
+        <p class="ref-lead">
+          Zur Klärung eines Geschäfts gehört der Blick auf den Zusammenhang. MT Analyze bringt die Nachrichten mit ihren Feldern in die Tabelle.
+        </p>
+        <div class="pitch-grid">
+          <div class="pitch-item">
+            <h3>Lifecycles</h3>
+            <p>Ein Geschäft durchläuft Stationen, etwa von der Instruktion (MT 541) über den Status (MT 548) zur Bestätigung (MT 545).</p>
+          </div>
+          <div class="pitch-item">
+            <h3>Referenzketten</h3>
+            <p>Referenzen verbinden die Nachrichten miteinander. So lässt sich nachvollziehen, worauf sich eine Nachricht bezieht.</p>
+          </div>
+          <div class="pitch-item">
+            <h3>Interaktionen</h3>
+            <p>Instruktionen, Rückmeldungen und Bestätigungen gehen zwischen den Beteiligten hin und her.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="showcase">
       <div class="container">
         <div class="showcase-frame">
-          <img src="gui.png" alt="MT Analyze demo: a sample MT 536 securities statement from Citi is loaded via drag &amp; drop, then two rows are compared side by side in the Diff view">
+          <img src="gui.png" alt="MT Analyze mit einem Beispiel einer MT-536-Wertpapieraufstellung: links die Tabelle der Einzelposten, rechts der Detailbereich der ausgewählten Zeile">
         </div>
       </div>
     </section>
@@ -640,31 +678,71 @@
       <div class="container">
         <div class="pitch-grid">
           <div class="pitch-item">
-            <h3>One harmonized entries table</h3>
-            <p>Drop in any number of files with mixed MT types. Statements (536, 940) become one row per entry; simpler MTs a single row &mdash; all sortable, filterable and bookmarkable in one view.</p>
+            <h3>Viele MT-Typen, eine Tabelle</h3>
+            <p>Unterschiedliche Nachrichtentypen stehen harmonisiert nebeneinander. Statements wie MT 536 und MT 940 zeigen eine Zeile je Einzelposten, Nachrichten ohne wiederholte Einzelposten eine einzige Zeile. Weitere Dateien hängen Sie an die Tabelle an oder öffnen sie in eigenen Tabs.</p>
           </div>
           <div class="pitch-item">
-            <h3>Detail view on every row</h3>
-            <p>Click a row for <strong>Tags</strong> (with ISO 15022 descriptions), <strong>Components</strong> and <strong>Source</strong>. Select two or more rows and the <strong>Diff</strong> tab opens automatically with deviating cells highlighted.</p>
+            <h3>Detailansicht zu jeder Zeile</h3>
+            <p>Wählen Sie eine Zeile aus, um <strong>Tags</strong>, <strong>Components</strong> und den <strong>Source</strong>-Text zu sehen. Tooltips erklären Tags, Qualifier, Komponenten und Qualifier-Werte mit der Beschreibung aus ISO 15022.</p>
           </div>
           <div class="pitch-item">
-            <h3>Made for everyday work</h3>
-            <p>Excel-style filters and a quick expression language (<code>=EUR</code>, <code>^DE</code>, <code>!=FREE</code>). Right-click <strong>Copy</strong> on the table or detail view to paste straight into Excel. Persistent notes, bookmarks and <code>.mtd</code> sessions.</p>
+            <h3>Gemacht für den Alltag</h3>
+            <p>Sortieren und Dropdown-Filter je Spalte, per Rechtsklick kopieren und direkt in Excel einfügen. Helles und dunkles Design.</p>
           </div>
         </div>
+        <p class="tool-links">
+          <a href="https://github.com/mtanalyze/mtanalyze/releases/latest">Download</a> &middot;
+          <a href="https://github.com/mtanalyze/mtanalyze">GitHub</a> &middot;
+          <a href="https://github.com/mtanalyze/mtanalyze#readme">Doku</a>
+        </p>
+        <p class="meta tool-meta">
+          Ein einziges, eigenständiges JAR &middot; benötigt <code>Java 8+</code> &middot; ohne Installation, ohne Adminrechte
+        </p>
+        <p class="meta tool-meta">
+          Meine Empfehlung für den Notfall: Lassen Sie Tool und Java vorab freigeben, testen Sie beides und klären Sie, woher Sie dann die Nachrichten erhalten.
+        </p>
+      </div>
+    </section>
+
+    <section class="ref-section trust" id="vertrauen">
+      <div class="container">
+        <h2>Aus der Praxis, für die Praxis</h2>
+        <p class="ref-lead">
+          Ich bin <a href="https://www.linkedin.com/in/ralfschwarz">Ralf Schwarz</a> und seit vielen Jahren in Projekten im Frankfurter Bankenumfeld unterwegs. Als Business Analyst für SWIFT und Wertpapier-Prozesse lese ich täglich SWIFT-Nachrichten. MT Analyze ist aus dieser Praxis entstanden. Ich nutze es selbst und stelle es frei zur Verfügung.
+        </p>
+        <div class="pitch-grid">
+          <div class="pitch-item">
+            <h3>Kostenlos und quelloffen</h3>
+            <p>MT Analyze ist kostenfrei und steht unter der Apache License 2.0.</p>
+          </div>
+          <div class="pitch-item">
+            <h3>Nachvollziehbar</h3>
+            <p>Der Quellcode liegt offen auf <a href="https://github.com/mtanalyze/mtanalyze">GitHub</a>. Den Download können Sie dort mit der SHA256-Prüfsumme vergleichen.</p>
+          </div>
+          <div class="pitch-item">
+            <h3>Website ohne Tracking</h3>
+            <p>Diese Website verwendet keine Cookies und keine Analyse-Tools. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+          </div>
+        </div>
+        <p class="trust-contact">
+          Über Verbesserungsvorschläge und fachlichen Austausch freue ich mich:
+          <a href="https://www.linkedin.com/in/ralfschwarz">LinkedIn</a> &middot;
+          <a href="mailto:info@ralfschwarz.net">info@ralfschwarz.net</a> &middot;
+          <a href="https://github.com/mtanalyze/mtanalyze/issues">GitHub</a>
+        </p>
       </div>
     </section>
 
     <section class="ref-section types">
       <div class="container">
-        <h2>Supported message types</h2>
+        <h2>Unterstützte Nachrichtentypen</h2>
         <p class="ref-lead">
-          MT Analyze ships with type-aware handling for the SWIFT MT messages most relevant to securities post-trade, corporate actions and cash reporting. Files of other MT types still parse via Prowide Core &mdash; if the type can&rsquo;t be detected, you&rsquo;ll be prompted to pick one.
+          MT Analyze verarbeitet die SWIFT-MT-Nachrichten typspezifisch, die für die Wertpapierabwicklung, Corporate Actions und das Cash-Reporting am wichtigsten sind. Andere Nachrichten mit einer <code>TRAN</code>-Sequenz werden ebenfalls angezeigt. Alle übrigen Nachrichtentypen werden übersprungen und im Bereich „Notifications“ gemeldet.
         </p>
 
         <div class="mt-groups">
           <div class="mt-group">
-            <h3>Securities statements</h3>
+            <h3>Wertpapieraufstellungen</h3>
             <div class="mt-list">
               <div class="mt-row"><span class="mt-num">535</span><span class="mt-name">Statement of Holdings</span></div>
               <div class="mt-row"><span class="mt-num">536</span><span class="mt-name">Statement of Transactions</span></div>
@@ -672,7 +750,7 @@
             </div>
           </div>
           <div class="mt-group">
-            <h3>Settlement instructions</h3>
+            <h3>Settlement-Instruktionen</h3>
             <div class="mt-list">
               <div class="mt-row"><span class="mt-num">540</span><span class="mt-name">Receive Free</span></div>
               <div class="mt-row"><span class="mt-num">541</span><span class="mt-name">Receive Against Payment</span></div>
@@ -681,7 +759,7 @@
             </div>
           </div>
           <div class="mt-group">
-            <h3>Settlement confirmations</h3>
+            <h3>Settlement-Bestätigungen</h3>
             <div class="mt-list">
               <div class="mt-row"><span class="mt-num">544</span><span class="mt-name">Receive Free Confirmation</span></div>
               <div class="mt-row"><span class="mt-num">545</span><span class="mt-name">Receive Against Payment Confirmation</span></div>
@@ -690,29 +768,35 @@
             </div>
           </div>
           <div class="mt-group">
-            <h3>Settlement advice</h3>
+            <h3>Settlement-Status</h3>
             <div class="mt-list">
               <div class="mt-row"><span class="mt-num">548</span><span class="mt-name">Settlement Status and Processing Advice</span></div>
             </div>
           </div>
           <div class="mt-group">
-            <h3>Trade confirmation and allegement</h3>
+            <h3>Kauf- und Verkaufsaufträge</h3>
+            <div class="mt-list">
+              <div class="mt-row"><span class="mt-num">502</span><span class="mt-name">Order to Buy or Sell</span></div>
+            </div>
+          </div>
+          <div class="mt-group">
+            <h3>Handelsbestätigung und Allegement</h3>
             <div class="mt-list">
               <div class="mt-row"><span class="mt-num">509</span><span class="mt-name">Trade Status Message</span></div>
-              <div class="mt-row"><span class="mt-num">514</span><span class="mt-name">Trade Allegement</span></div>
+              <div class="mt-row"><span class="mt-num">514</span><span class="mt-name">Trade Allocation Instruction</span></div>
               <div class="mt-row"><span class="mt-num">515</span><span class="mt-name">Client Confirmation of Purchase or Sale</span></div>
               <div class="mt-row"><span class="mt-num">517</span><span class="mt-name">Trade Confirmation Affirmation</span></div>
               <div class="mt-row"><span class="mt-num">518</span><span class="mt-name">Market-Side Securities Trade Confirmation</span></div>
             </div>
           </div>
           <div class="mt-group">
-            <h3>Transaction processing</h3>
+            <h3>Transaktionsverarbeitung</h3>
             <div class="mt-list">
               <div class="mt-row"><span class="mt-num">530</span><span class="mt-name">Transaction Processing Command</span></div>
             </div>
           </div>
           <div class="mt-group">
-            <h3>Triparty agent</h3>
+            <h3>Triparty-Agent</h3>
             <div class="mt-list">
               <div class="mt-row"><span class="mt-num">527</span><span class="mt-name">Triparty Collateral Instruction</span></div>
               <div class="mt-row"><span class="mt-num">558</span><span class="mt-name">Triparty Collateral Status and Processing Advice</span></div>
@@ -720,7 +804,7 @@
             </div>
           </div>
           <div class="mt-group">
-            <h3>Corporate actions</h3>
+            <h3>Corporate Actions</h3>
             <div class="mt-list">
               <div class="mt-row"><span class="mt-num">564</span><span class="mt-name">Corporate Action Notification</span></div>
               <div class="mt-row"><span class="mt-num">565</span><span class="mt-name">Corporate Action Instruction</span></div>
@@ -730,13 +814,13 @@
             </div>
           </div>
           <div class="mt-group">
-            <h3>Settlement allegement</h3>
+            <h3>Settlement-Allegement</h3>
             <div class="mt-list">
               <div class="mt-row"><span class="mt-num">578</span><span class="mt-name">Settlement Allegement</span></div>
             </div>
           </div>
           <div class="mt-group">
-            <h3>Cash statements</h3>
+            <h3>Kontoauszüge</h3>
             <div class="mt-list">
               <div class="mt-row"><span class="mt-num">940</span><span class="mt-name">Customer Statement</span></div>
               <div class="mt-row"><span class="mt-num">950</span><span class="mt-name">Statement Message</span></div>
@@ -745,8 +829,30 @@
         </div>
 
         <p class="ref-note">
-          Parsing is provided by <a href="https://github.com/prowide/prowide-core">Prowide Core</a> (Apache 2.0).
+          Das Parsing übernimmt <a href="https://github.com/prowide/prowide-core">Prowide Core</a> (Apache 2.0).
         </p>
+      </div>
+    </section>
+    <section class="ref-section quality">
+      <div class="container">
+        <h2>Qualität und Sicherheit</h2>
+        <p class="ref-lead">
+          Für Ihre IT-Prüfung ist der Quellcode offen einsehbar.
+        </p>
+        <div class="pitch-grid">
+          <div class="pitch-item">
+            <h3>Codeanalyse</h3>
+            <p>Das Projekt ist an SonarCloud angebunden. Den aktuellen Status sehen Sie im <a href="https://sonarcloud.io/summary/new_code?id=mtanalyze_mtanalyze2">SonarCloud-Dashboard</a>.</p>
+          </div>
+          <div class="pitch-item">
+            <h3>Abhängigkeiten (SBOM)</h3>
+            <p>Einsehbar im <a href="https://github.com/mtanalyze/mtanalyze/network/dependencies">GitHub Dependency Graph</a>. Eine CycloneDX-SBOM können Sie beim Build aus dem Quellcode erzeugen.</p>
+          </div>
+          <div class="pitch-item">
+            <h3>Schwachstellenscan</h3>
+            <p>Mit dem OWASP-Profil des Builds prüfen Sie die Abhängigkeiten selbst gegen die National Vulnerability Database (NVD). Die Schritte stehen in der <a href="https://github.com/mtanalyze/mtanalyze#build-from-source">README</a>.</p>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -755,17 +861,30 @@
     <div class="container">
       <div class="foot-inner">
         <div>
-          &copy; 2026 <a href="https://www.centerscout.de">Centerscout GmbH</a>.
-          Licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.
+          &copy; 2026 <a href="https://www.linkedin.com/in/ralfschwarz">Ralf Schwarz</a>.
+          Lizenziert unter der <a href="https://github.com/mtanalyze/mtanalyze/blob/main/LICENSE">Apache License 2.0</a>.
         </div>
         <div class="foot-links">
-          <a href="https://www.centerscout.de/impressum.html">Impressum</a>
+          <a href="https://github.com/mtanalyze/mtanalyze/releases.atom" type="application/atom+xml" title="Release-Updates abonnieren (Atom-Feed)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="vertical-align: -2px; margin-right: 5px;">
+              <path d="M5 3a16 16 0 0 1 16 16h-3A13 13 0 0 0 5 6V3z"/>
+              <path d="M5 10a9 9 0 0 1 9 9h-3a6 6 0 0 0-6-6v-3z"/>
+              <circle cx="6.5" cy="17.5" r="2.2"/>
+            </svg>
+            Release-Updates (Atom)
+          </a>
+          <span class="foot-sep">&middot;</span>
+          <a href="https://github.com/mtanalyze/mtanalyze">GitHub</a>
+          <span class="foot-sep">&middot;</span>
+          <a href="https://github.com/mtanalyze/mtanalyze/issues">Fehler melden</a>
+          <span class="foot-sep">&middot;</span>
+          <a href="impressum.html">Impressum</a>
           <span class="foot-sep">&middot;</span>
           <a href="datenschutz.html">Datenschutz</a>
         </div>
       </div>
       <p class="trademark">
-        SWIFT is a registered trademark of S.W.I.F.T. SCRL. MT Analyze is an independent open source project and is not affiliated with S.W.I.F.T. SCRL.
+        SWIFT ist eine eingetragene Marke der S.W.I.F.T. SCRL. MT Analyze ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zur S.W.I.F.T. SCRL.
       </p>
     </div>
   </footer>
