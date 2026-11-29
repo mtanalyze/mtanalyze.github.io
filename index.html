@@ -112,7 +112,7 @@
     .hero h1 {
       font-size: clamp(36px, 5.5vw, 60px);
       line-height: 1.08;
-      margin: 0 0 20px;
+      margin: 0;
       letter-spacing: -0.025em;
       font-weight: 800;
     }
@@ -122,13 +122,6 @@
       background-clip: text;
       color: transparent;
     }
-    .hero p.tagline {
-      font-size: clamp(17px, 2vw, 21px);
-      color: var(--fg-muted);
-      max-width: 720px;
-      margin: 0 auto 36px;
-    }
-
     .cta-row {
       display: flex;
       gap: 14px;
@@ -277,7 +270,7 @@
 
     /* ------- pitch strip ------- */
     .pitch {
-      padding: 0 0 96px;
+      padding: 64px 0 96px;
     }
     .pitch-grid {
       display: grid;
@@ -311,21 +304,11 @@
       .nav-links a:not(.gh) { display: none; }
     }
 
-    @media (min-width: 721px) {
-      .trust .pitch-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    /* ------- tool links ------- */
-    .tool-links { margin: 32px 0 0; text-align: center; font-size: 15px; color: var(--fg-muted); }
-    .tool-meta { text-align: center; }
-
-    #vertrauen { scroll-margin-top: 90px; }
-
-    .ref-section.context { padding: 64px 0 56px; }
+    /* ------- download ------- */
+    .download-cta { margin: 16px 0 0; }
+    .tool-meta { text-align: center; margin: 20px 0 0; }
 
     .trust-contact { margin: 32px 0 0; }
-
-    .ref-section.change { border-bottom: 1px solid var(--border); }
 
     /* ------- single quote ------- */
     .quote-section {
@@ -371,14 +354,9 @@
     }
     .ref-section h2 {
       font-size: clamp(24px, 3vw, 30px);
-      margin: 0 0 8px;
+      margin: 0 0 24px;
       letter-spacing: -0.015em;
       font-weight: 700;
-    }
-    .ref-lead {
-      color: var(--fg-muted);
-      margin: 0 0 28px;
-      font-size: 16px;
     }
     .ref-wrap {
       border: 1px solid var(--border);
@@ -594,12 +572,6 @@
     <section class="hero">
       <div class="container">
         <h1>Eine App für <span class="accent">SWIFT-Belege</span>.</h1>
-        <p class="tagline">
-          Zu einem Geschäftsvorfall gehört eine Reihe von SWIFT-Belegen, die im Original schwer zu lesen sind.
-          MT Analyze bringt unterschiedliche MT-Typen für Sie in eine Tabelle &ndash; zum Abgleichen, zur
-          Fehlersuche und zum Anpassen. Das Original-SWIFT bleibt erhalten, die Tabelle können Sie in Excel
-          weiterverarbeiten. Mit T+1 ab 2027 gewinnt das an Bedeutung.
-        </p>
       </div>
     </section>
 
@@ -609,8 +581,21 @@
           <img src="gui.gif" width="1280" height="758" alt="Kurze Animation von MT Analyze: Zwei MT-548-Dateien werden in eine Tabelle gezogen, danach folgen der Detailbereich zur ausgewählten Zeile und die Quelltextansicht">
         </div>
         <p class="meta showcase-byline">
-          Ein freies Tool von <a href="#vertrauen">Ralf Schwarz</a>, IT Consultant &ndash; Business Analyst für SWIFT und Wertpapier-Prozesse
+          Ein freies Tool von <a href="https://www.linkedin.com/in/ralfschwarz">Ralf Schwarz</a>, IT Consultant &ndash; Business Analyst für SWIFT und Wertpapier-Prozesse
         </p>
+        <p class="meta tool-meta">
+          Ein einziges, eigenständiges JAR &middot; benötigt <code>Java 8+</code> &middot; ohne Installation, ohne Adminrechte
+        </p>
+        <div class="cta-row download-cta">
+          <a class="btn btn-primary" href="https://github.com/mtanalyze/mtanalyze/releases/latest">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v11"/>
+              <path d="M7 11l5 5 5-5"/>
+              <path d="M5 20h14"/>
+            </svg>
+            MT Analyze herunterladen
+          </a>
+        </div>
       </div>
     </section>
 
@@ -650,58 +635,12 @@
       </div>
     </section>
 
-    <section class="ref-section context change">
-      <div class="container">
-        <h2>Was T+1 verändert</h2>
-        <p class="ref-lead">
-          Mit T+1 wird es für Sie wichtiger, Belege schnell nachvollziehen zu können.
-        </p>
-        <div class="pitch-grid">
-          <div class="pitch-item">
-            <h3>Weniger Zeit</h3>
-            <p>Für Abwicklung und Klärung steht weniger Zeit zur Verfügung.</p>
-          </div>
-          <div class="pitch-item">
-            <h3>Mehr Automatisierung</h3>
-            <p>Um in dieser Zeit zu bestehen, ist Automatisierung notwendig.</p>
-          </div>
-          <div class="pitch-item">
-            <h3>Anderes Systemverhalten</h3>
-            <p>Die bestehenden Systeme werden sich anders verhalten als bisher. Dann ist es wichtig, die Belege nachvollziehen zu können.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="ref-section context">
-      <div class="container">
-        <h2>Nachrichten stehen nicht für sich</h2>
-        <p class="ref-lead">
-          Zur Klärung eines Geschäfts gehört der Blick auf den Zusammenhang. MT Analyze bringt die Nachrichten mit ihren Feldern in die Tabelle.
-        </p>
-        <div class="pitch-grid">
-          <div class="pitch-item">
-            <h3>Lifecycles</h3>
-            <p>Ein Geschäft durchläuft Stationen, etwa von der Instruktion (MT 541) über den Status (MT 548) zur Bestätigung (MT 545).</p>
-          </div>
-          <div class="pitch-item">
-            <h3>Referenzketten</h3>
-            <p>Referenzen verbinden die Nachrichten miteinander. So lässt sich nachvollziehen, worauf sich eine Nachricht bezieht.</p>
-          </div>
-          <div class="pitch-item">
-            <h3>Interaktionen</h3>
-            <p>Instruktionen, Rückmeldungen und Bestätigungen gehen zwischen den Beteiligten hin und her.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="pitch">
       <div class="container">
         <div class="pitch-grid">
           <div class="pitch-item">
             <h3>Viele MT-Typen, eine Tabelle</h3>
-            <p>Unterschiedliche Nachrichtentypen stehen harmonisiert nebeneinander. Statements wie MT 536 und MT 940 zeigen eine Zeile je Einzelposten, Nachrichten ohne wiederholte Einzelposten eine einzige Zeile. Weitere Dateien hängen Sie an die Tabelle an oder öffnen sie in eigenen Tabs.</p>
+            <p>Verschiedene Nachrichtentypen stehen harmonisiert nebeneinander, Statements mit einer Zeile je Einzelposten. Weitere Dateien hängen Sie an oder öffnen sie in neuen Tabs.</p>
           </div>
           <div class="pitch-item">
             <h3>Detailansicht zu jeder Zeile</h3>
@@ -711,44 +650,12 @@
             <h3>Gemacht für den Alltag</h3>
             <p>Sortieren und Dropdown-Filter je Spalte, per Rechtsklick kopieren und direkt in Excel einfügen. Helles und dunkles Design.</p>
           </div>
-        </div>
-        <p class="tool-links">
-          <a href="https://github.com/mtanalyze/mtanalyze/releases/latest">Download</a> &middot;
-          <a href="https://github.com/mtanalyze/mtanalyze">GitHub</a> &middot;
-          <a href="https://github.com/mtanalyze/mtanalyze#readme">Doku</a>
-        </p>
-        <p class="meta tool-meta">
-          Ein einziges, eigenständiges JAR &middot; benötigt <code>Java 8+</code> &middot; ohne Installation, ohne Adminrechte
-        </p>
-      </div>
-    </section>
-
-    <section class="ref-section trust" id="vertrauen">
-      <div class="container">
-        <h2>Aus der Praxis, für die Praxis</h2>
-        <p class="ref-lead">
-          Sie arbeiten mit einem Tool, das aus der täglichen Arbeit mit SWIFT-Belegen entstanden ist und dort selbst genutzt wird. Dahinter steht <a href="https://www.linkedin.com/in/ralfschwarz">Ralf Schwarz</a>, Business Analyst für SWIFT und Wertpapier-Prozesse, seit vielen Jahren in Projekten im Frankfurter Bankenumfeld. Der Schwerpunkt: die Ablösung von Altsystemen in komplexeren Investment-Banking-Prozessen, in die CCPs, Triparty-Agenten und CSDs eingebunden sind. MT Analyze steht Ihnen frei zur Verfügung.
-        </p>
-        <div class="pitch-grid">
-          <div class="pitch-item">
-            <h3>Kostenlos und quelloffen</h3>
-            <p>MT Analyze ist kostenfrei und steht unter der Apache License 2.0.</p>
-          </div>
-          <div class="pitch-item">
-            <h3>Nachvollziehbar</h3>
-            <p>Der Quellcode liegt offen auf <a href="https://github.com/mtanalyze/mtanalyze">GitHub</a>. Den Download können Sie dort mit der SHA256-Prüfsumme vergleichen.</p>
-          </div>
-        </div>
-      </div>
+        </div>      </div>
     </section>
 
     <section class="ref-section types">
       <div class="container">
         <h2>Unterstützte Nachrichtentypen</h2>
-        <p class="ref-lead">
-          MT Analyze verarbeitet die SWIFT-MT-Nachrichten typspezifisch, die für die Wertpapierabwicklung, Corporate Actions und das Cash-Reporting am wichtigsten sind. Andere Nachrichten mit einer <code>TRAN</code>-Sequenz werden ebenfalls angezeigt. Alle übrigen Nachrichtentypen werden übersprungen und im Bereich „Notifications“ gemeldet.
-        </p>
-
         <div class="ref-wrap mt-wrap">
           <table class="mt-table">
             <thead>
@@ -771,25 +678,11 @@
         </div>
       </div>
     </section>
-    <section class="ref-section quality">
+    <section class="ref-section contact">
       <div class="container">
-        <h2>Qualität und Sicherheit</h2>
-        <p class="ref-lead">
-          Für Ihre IT-Prüfung ist der Quellcode offen einsehbar.
-        </p>
-        <div class="pitch-grid">
-          <div class="pitch-item">
-            <h3>Codeanalyse</h3>
-            <p>Das Projekt ist an SonarCloud angebunden. Den aktuellen Status sehen Sie im <a href="https://sonarcloud.io/summary/new_code?id=mtanalyze_mtanalyze2">SonarCloud-Dashboard</a>.</p>
-          </div>
-          <div class="pitch-item">
-            <h3>Abhängigkeiten (SBOM)</h3>
-            <p>Einsehbar im <a href="https://github.com/mtanalyze/mtanalyze/network/dependencies">GitHub Dependency Graph</a>. Eine CycloneDX-SBOM können Sie beim Build aus dem Quellcode erzeugen.</p>
-          </div>
-          <div class="pitch-item">
-            <h3>Schwachstellenscan</h3>
-            <p>Mit dem OWASP-Profil des Builds prüfen Sie die Abhängigkeiten selbst gegen die National Vulnerability Database (NVD).</p>
-          </div>
+        <div class="pitch-item">
+          <h3>Kostenlos und quelloffen</h3>
+          <p>MT Analyze ist kostenfrei und steht unter der Apache License 2.0.</p>
         </div>
         <p class="trust-contact">
           Verbesserungsvorschläge und fachlicher Austausch sind willkommen:
