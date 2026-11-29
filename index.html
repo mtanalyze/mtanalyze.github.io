@@ -10,7 +10,7 @@
 
   <meta property="og:title" content="MT Analyze">
   <meta property="og:description" content="Eine App für SWIFT-Belege.">
-  <meta property="og:image" content="https://mtanalyze.com/gui.png">
+  <meta property="og:image" content="https://mtanalyze.com/gui.gif">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://mtanalyze.com">
   <meta name="twitter:card" content="summary_large_image">
@@ -220,8 +220,9 @@
 
     /* ------- screenshot ------- */
     .showcase {
-      padding: 24px 0 80px;
+      padding: 40px 0 32px;
     }
+    .showcase-byline { text-align: center; margin: 18px 0 0; }
     .showcase-frame {
       max-width: 980px;
       margin: 0 auto;
@@ -320,6 +321,8 @@
 
     .trust-contact { margin: 32px 0 0; }
 
+    .ref-section.change { border-bottom: 1px solid var(--border); }
+
     /* ------- single quote ------- */
     .quote-section {
       padding: 8px 0 88px;
@@ -379,41 +382,32 @@
       overflow: hidden;
       background: var(--bg-elev);
     }
-    .mt-groups {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
+    .mt-wrap { max-width: 720px; }
+    .mt-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.45; }
+    .mt-table th, .mt-table td {
+      text-align: left;
+      vertical-align: top;
+      padding: 7px 16px;
+      border-bottom: 1px solid var(--border);
     }
-    @media (max-width: 640px) {
-      .mt-groups { grid-template-columns: 1fr; }
-    }
-    .mt-group h3 {
+    .mt-table tbody tr:last-child > * { border-bottom: none; }
+    .mt-table thead th {
+      background: rgba(120, 182, 255, 0.05);
       font-size: 12px;
-      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.07em;
       color: var(--fg-muted);
-      margin: 0 0 10px;
     }
-    .mt-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .mt-row {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      font-size: 14px;
-    }
-    .mt-num {
+    .mt-table tbody th { font-weight: 500; color: var(--fg); width: 52%; }
+    .mt-table td {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 13px;
-      font-weight: 600;
       color: var(--accent);
-      min-width: 32px;
     }
-    .mt-name { color: var(--fg); }
+    .mt-table td span[title] { white-space: nowrap; cursor: help; }
+    @media (max-width: 520px) {
+      .mt-table th, .mt-table td { padding: 7px 10px; }
+    }
     table.ref-table {
       width: 100%;
       border-collapse: collapse;
@@ -533,7 +527,7 @@
     }
     .foot-inner a { color: var(--fg-muted); }
     .foot-inner a:hover { color: var(--fg); }
-    .foot-links { display: inline-flex; align-items: center; gap: 10px; }
+    .foot-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; }
     .foot-sep { color: var(--border); }
 
     .trademark {
@@ -597,11 +591,20 @@
       <div class="container">
         <h1>Eine App für <span class="accent">SWIFT-Belege</span>.</h1>
         <p class="tagline">
-          Zu einem Geschäft gehören oft viele SWIFT-Nachrichten. MT Analyze führt unterschiedliche MT-Typen
-          harmonisiert in einer Tabelle zusammen. Das erleichtert Ihrer Fachseite das Abgleichen, die Fehlersuche
-          und das Anpassen. Mit T+1 ab 2027 gewinnt das an Bedeutung.
+          Zu einem Geschäftsvorfall gehört eine Reihe von SWIFT-Belegen, die im Original schwer zu lesen sind.
+          MT Analyze bringt unterschiedliche MT-Typen für Sie in eine Tabelle &ndash; zum Abgleichen, zur
+          Fehlersuche und zum Anpassen. Das Original-SWIFT bleibt erhalten, die Tabelle können Sie in Excel
+          weiterverarbeiten. Mit T+1 ab 2027 gewinnt das an Bedeutung.
         </p>
-        <p class="meta">
+      </div>
+    </section>
+
+    <section class="showcase">
+      <div class="container">
+        <div class="showcase-frame">
+          <img src="gui.gif" width="1280" height="758" alt="Kurze Animation von MT Analyze: Zwei MT-548-Dateien werden in eine Tabelle gezogen, danach folgen der Detailbereich zur ausgewählten Zeile und die Quelltextansicht">
+        </div>
+        <p class="meta showcase-byline">
           Ein freies Tool von <a href="#vertrauen">Ralf Schwarz</a>, IT Consultant &ndash; Business Analyst für SWIFT und Wertpapier-Prozesse
         </p>
       </div>
@@ -643,6 +646,29 @@
       </div>
     </section>
 
+    <section class="ref-section context change">
+      <div class="container">
+        <h2>Was T+1 verändert</h2>
+        <p class="ref-lead">
+          Mit T+1 wird es für Sie wichtiger, Belege schnell nachvollziehen zu können.
+        </p>
+        <div class="pitch-grid">
+          <div class="pitch-item">
+            <h3>Weniger Zeit</h3>
+            <p>Für Abwicklung und Klärung steht weniger Zeit zur Verfügung.</p>
+          </div>
+          <div class="pitch-item">
+            <h3>Mehr Automatisierung</h3>
+            <p>Um in dieser Zeit zu bestehen, ist Automatisierung notwendig.</p>
+          </div>
+          <div class="pitch-item">
+            <h3>Anderes Systemverhalten</h3>
+            <p>Die bestehenden Systeme werden sich anders verhalten als bisher. Dann ist es wichtig, die Belege nachvollziehen zu können.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="ref-section context">
       <div class="container">
         <h2>Nachrichten stehen nicht für sich</h2>
@@ -662,14 +688,6 @@
             <h3>Interaktionen</h3>
             <p>Instruktionen, Rückmeldungen und Bestätigungen gehen zwischen den Beteiligten hin und her.</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="showcase">
-      <div class="container">
-        <div class="showcase-frame">
-          <img src="gui.png" alt="MT Analyze mit einem Beispiel einer MT-536-Wertpapieraufstellung: links die Tabelle der Einzelposten, rechts der Detailbereich der ausgewählten Zeile">
         </div>
       </div>
     </section>
@@ -698,9 +716,6 @@
         <p class="meta tool-meta">
           Ein einziges, eigenständiges JAR &middot; benötigt <code>Java 8+</code> &middot; ohne Installation, ohne Adminrechte
         </p>
-        <p class="meta tool-meta">
-          Meine Empfehlung für den Notfall: Lassen Sie Tool und Java vorab freigeben, testen Sie beides und klären Sie, woher Sie dann die Nachrichten erhalten.
-        </p>
       </div>
     </section>
 
@@ -708,7 +723,7 @@
       <div class="container">
         <h2>Aus der Praxis, für die Praxis</h2>
         <p class="ref-lead">
-          Ich bin <a href="https://www.linkedin.com/in/ralfschwarz">Ralf Schwarz</a> und seit vielen Jahren in Projekten im Frankfurter Bankenumfeld unterwegs. Als Business Analyst für SWIFT und Wertpapier-Prozesse lese ich täglich SWIFT-Nachrichten. MT Analyze ist aus dieser Praxis entstanden. Ich nutze es selbst und stelle es frei zur Verfügung.
+          Sie arbeiten mit einem Tool, das aus der täglichen Arbeit mit SWIFT-Belegen entstanden ist und dort selbst genutzt wird. Dahinter steht <a href="https://www.linkedin.com/in/ralfschwarz">Ralf Schwarz</a>, Business Analyst für SWIFT und Wertpapier-Prozesse, seit vielen Jahren in Projekten im Frankfurter Bankenumfeld. Der Schwerpunkt: die Ablösung von Altsystemen in komplexeren Investment-Banking-Prozessen, in die CCPs, Triparty-Agenten und CSDs eingebunden sind. MT Analyze steht Ihnen frei zur Verfügung.
         </p>
         <div class="pitch-grid">
           <div class="pitch-item">
@@ -725,7 +740,7 @@
           </div>
         </div>
         <p class="trust-contact">
-          Über Verbesserungsvorschläge und fachlichen Austausch freue ich mich:
+          Verbesserungsvorschläge und fachlicher Austausch sind willkommen:
           <a href="https://www.linkedin.com/in/ralfschwarz">LinkedIn</a> &middot;
           <a href="mailto:info@ralfschwarz.net">info@ralfschwarz.net</a> &middot;
           <a href="https://github.com/mtanalyze/mtanalyze/issues">GitHub</a>
@@ -740,97 +755,26 @@
           MT Analyze verarbeitet die SWIFT-MT-Nachrichten typspezifisch, die für die Wertpapierabwicklung, Corporate Actions und das Cash-Reporting am wichtigsten sind. Andere Nachrichten mit einer <code>TRAN</code>-Sequenz werden ebenfalls angezeigt. Alle übrigen Nachrichtentypen werden übersprungen und im Bereich „Notifications“ gemeldet.
         </p>
 
-        <div class="mt-groups">
-          <div class="mt-group">
-            <h3>Wertpapieraufstellungen</h3>
-            <div class="mt-list">
-              <div class="mt-row"><span class="mt-num">535</span><span class="mt-name">Statement of Holdings</span></div>
-              <div class="mt-row"><span class="mt-num">536</span><span class="mt-name">Statement of Transactions</span></div>
-              <div class="mt-row"><span class="mt-num">537</span><span class="mt-name">Statement of Pending Transactions</span></div>
-            </div>
-          </div>
-          <div class="mt-group">
-            <h3>Settlement-Instruktionen</h3>
-            <div class="mt-list">
-              <div class="mt-row"><span class="mt-num">540</span><span class="mt-name">Receive Free</span></div>
-              <div class="mt-row"><span class="mt-num">541</span><span class="mt-name">Receive Against Payment</span></div>
-              <div class="mt-row"><span class="mt-num">542</span><span class="mt-name">Deliver Free</span></div>
-              <div class="mt-row"><span class="mt-num">543</span><span class="mt-name">Deliver Against Payment</span></div>
-            </div>
-          </div>
-          <div class="mt-group">
-            <h3>Settlement-Bestätigungen</h3>
-            <div class="mt-list">
-              <div class="mt-row"><span class="mt-num">544</span><span class="mt-name">Receive Free Confirmation</span></div>
-              <div class="mt-row"><span class="mt-num">545</span><span class="mt-name">Receive Against Payment Confirmation</span></div>
-              <div class="mt-row"><span class="mt-num">546</span><span class="mt-name">Deliver Free Confirmation</span></div>
-              <div class="mt-row"><span class="mt-num">547</span><span class="mt-name">Deliver Against Payment Confirmation</span></div>
-            </div>
-          </div>
-          <div class="mt-group">
-            <h3>Settlement-Status</h3>
-            <div class="mt-list">
-              <div class="mt-row"><span class="mt-num">548</span><span class="mt-name">Settlement Status and Processing Advice</span></div>
-            </div>
-          </div>
-          <div class="mt-group">
-            <h3>Kauf- und Verkaufsaufträge</h3>
-            <div class="mt-list">
-              <div class="mt-row"><span class="mt-num">502</span><span class="mt-name">Order to Buy or Sell</span></div>
-            </div>
-          </div>
-          <div class="mt-group">
-            <h3>Handelsbestätigung und Allegement</h3>
-            <div class="mt-list">
-              <div class="mt-row"><span class="mt-num">509</span><span class="mt-name">Trade Status Message</span></div>
-              <div class="mt-row"><span class="mt-num">514</span><span class="mt-name">Trade Allocation Instruction</span></div>
-              <div class="mt-row"><span class="mt-num">515</span><span class="mt-name">Client Confirmation of Purchase or Sale</span></div>
-              <div class="mt-row"><span class="mt-num">517</span><span class="mt-name">Trade Confirmation Affirmation</span></div>
-              <div class="mt-row"><span class="mt-num">518</span><span class="mt-name">Market-Side Securities Trade Confirmation</span></div>
-            </div>
-          </div>
-          <div class="mt-group">
-            <h3>Transaktionsverarbeitung</h3>
-            <div class="mt-list">
-              <div class="mt-row"><span class="mt-num">530</span><span class="mt-name">Transaction Processing Command</span></div>
-            </div>
-          </div>
-          <div class="mt-group">
-            <h3>Triparty-Agent</h3>
-            <div class="mt-list">
-              <div class="mt-row"><span class="mt-num">527</span><span class="mt-name">Triparty Collateral Instruction</span></div>
-              <div class="mt-row"><span class="mt-num">558</span><span class="mt-name">Triparty Collateral Status and Processing Advice</span></div>
-              <div class="mt-row"><span class="mt-num">569</span><span class="mt-name">Triparty Collateral and Exposure Statement</span></div>
-            </div>
-          </div>
-          <div class="mt-group">
-            <h3>Corporate Actions</h3>
-            <div class="mt-list">
-              <div class="mt-row"><span class="mt-num">564</span><span class="mt-name">Corporate Action Notification</span></div>
-              <div class="mt-row"><span class="mt-num">565</span><span class="mt-name">Corporate Action Instruction</span></div>
-              <div class="mt-row"><span class="mt-num">566</span><span class="mt-name">Corporate Action Confirmation</span></div>
-              <div class="mt-row"><span class="mt-num">567</span><span class="mt-name">Corporate Action Status and Processing Advice</span></div>
-              <div class="mt-row"><span class="mt-num">568</span><span class="mt-name">Corporate Action Narrative</span></div>
-            </div>
-          </div>
-          <div class="mt-group">
-            <h3>Settlement-Allegement</h3>
-            <div class="mt-list">
-              <div class="mt-row"><span class="mt-num">578</span><span class="mt-name">Settlement Allegement</span></div>
-            </div>
-          </div>
-          <div class="mt-group">
-            <h3>Kontoauszüge</h3>
-            <div class="mt-list">
-              <div class="mt-row"><span class="mt-num">940</span><span class="mt-name">Customer Statement</span></div>
-              <div class="mt-row"><span class="mt-num">950</span><span class="mt-name">Statement Message</span></div>
-            </div>
-          </div>
+        <div class="ref-wrap mt-wrap">
+          <table class="mt-table">
+            <thead>
+              <tr><th scope="col">Gruppe</th><th scope="col">MT-Typen</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Kauf- und Verkaufsaufträge</th><td>MT <span title="Order to Buy or Sell">502</span></td></tr>
+              <tr><th scope="row">Handelsbestätigung und Allegement</th><td>MT <span title="Trade Status Message">509</span>, <span title="Trade Allocation Instruction">514</span>, <span title="Client Confirmation of Purchase or Sale">515</span>, <span title="Trade Confirmation Affirmation">517</span>, <span title="Market-Side Securities Trade Confirmation">518</span></td></tr>
+              <tr><th scope="row">Transaktionsverarbeitung</th><td>MT <span title="Transaction Processing Command">530</span></td></tr>
+              <tr><th scope="row">Wertpapieraufstellungen</th><td>MT <span title="Statement of Holdings">535</span>, <span title="Statement of Transactions">536</span>, <span title="Statement of Pending Transactions">537</span></td></tr>
+              <tr><th scope="row">Settlement-Instruktionen</th><td>MT <span title="Receive Free">540</span>, <span title="Receive Against Payment">541</span>, <span title="Deliver Free">542</span>, <span title="Deliver Against Payment">543</span></td></tr>
+              <tr><th scope="row">Settlement-Bestätigungen</th><td>MT <span title="Receive Free Confirmation">544</span>, <span title="Receive Against Payment Confirmation">545</span>, <span title="Deliver Free Confirmation">546</span>, <span title="Deliver Against Payment Confirmation">547</span></td></tr>
+              <tr><th scope="row">Settlement-Status</th><td>MT <span title="Settlement Status and Processing Advice">548</span></td></tr>
+              <tr><th scope="row">Triparty-Agent</th><td>MT <span title="Triparty Collateral Instruction">527</span>, <span title="Triparty Collateral Status and Processing Advice">558</span>, <span title="Triparty Collateral and Exposure Statement">569</span></td></tr>
+              <tr><th scope="row">Corporate Actions</th><td>MT <span title="Corporate Action Notification">564</span>, <span title="Corporate Action Instruction">565</span>, <span title="Corporate Action Confirmation">566</span>, <span title="Corporate Action Status and Processing Advice">567</span>, <span title="Corporate Action Narrative">568</span></td></tr>
+              <tr><th scope="row">Settlement-Allegement</th><td>MT <span title="Settlement Allegement">578</span></td></tr>
+              <tr><th scope="row">Kontoauszüge</th><td>MT <span title="Customer Statement">940</span>, <span title="Statement Message">950</span></td></tr>
+            </tbody>
+          </table>
         </div>
-
-        <p class="ref-note">
-          Das Parsing übernimmt <a href="https://github.com/prowide/prowide-core">Prowide Core</a> (Apache 2.0).
-        </p>
       </div>
     </section>
     <section class="ref-section quality">
