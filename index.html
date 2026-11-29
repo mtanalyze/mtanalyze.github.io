@@ -204,6 +204,8 @@
       font-size: 14px;
       line-height: 1.55;
     }
+    .tenet strong { color: var(--fg); font-weight: 600; }
+    .tenets-section + .types { padding-top: 64px; }
     @media (max-width: 900px) {
       .tenets-grid { grid-template-columns: repeat(2, 1fr); gap: 24px; }
     }
@@ -268,45 +270,37 @@
       margin-top: 14px;
     }
 
-    /* ------- pitch strip ------- */
-    .pitch {
-      padding: 64px 0 96px;
-    }
-    .pitch-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-    }
-    .pitch-item h3 {
-      font-size: 16px;
-      margin: 0 0 6px;
-      color: var(--fg);
-      letter-spacing: -0.005em;
-    }
-    .pitch-item p {
-      margin: 0;
-      color: var(--fg-muted);
-      font-size: 15px;
-      line-height: 1.55;
-    }
-    .pitch-item strong { color: var(--fg); font-weight: 600; }
-    .pitch-item code {
-      background: var(--bg-elev);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 1px 6px;
-      font-size: 13px;
-      color: var(--accent);
-    }
     @media (max-width: 720px) {
       .hero { padding-top: 64px; }
-      .pitch-grid { grid-template-columns: 1fr; gap: 22px; }
       .nav-links a:not(.gh) { display: none; }
     }
 
     /* ------- download ------- */
-    .download-cta { margin: 16px 0 0; }
-    .tool-meta { text-align: center; margin: 20px 0 0; }
+    .start-panel {
+      max-width: 980px;
+      margin: 28px auto 0;
+      padding: 28px 24px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .start-panel h2 { margin: 0 0 20px; font-size: 22px; text-align: center; }
+    .start-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+    .start-grid h3 { margin: 0 0 6px; font-size: 16px; }
+    .start-grid p { margin: 0; color: var(--fg-muted); font-size: 15px; }
+    .start-grid a { text-decoration: underline; }
+    .download-cta { margin: 24px 0 0; }
+    @media (max-width: 720px) {
+      .start-grid { grid-template-columns: 1fr; }
+    }
 
     /* ------- contact ------- */
 
@@ -321,6 +315,7 @@
     }
     .ref-section .contact-card h2 { margin: 0 0 8px; }
     .contact-card p { margin: 0 0 24px; color: var(--fg-muted); font-size: 16px; }
+    .contact-card p.contact-intro { margin-bottom: 12px; }
     .contact-card .cta-row { margin: 0; }
     .contact-card p.contact-note { margin: 18px 0 0; font-size: 14px; }
     .contact-note a { text-decoration: underline; }
@@ -579,6 +574,7 @@
       </a>
       <nav class="nav-links">
         <a class="gh" href="https://github.com/mtanalyze/mtanalyze">GitHub</a>
+        <a class="gh" href="https://central.sonatype.com/artifact/com.mtanalyze/mtanalyze">Maven Central</a>
       </nav>
     </div>
   </header>
@@ -598,18 +594,35 @@
         <p class="meta showcase-byline">
           Ein freies Tool von <a href="https://www.linkedin.com/in/ralfschwarz">Ralf Schwarz</a>, IT Consultant &ndash; Business Analyst für SWIFT und Wertpapier-Prozesse
         </p>
-        <p class="meta tool-meta">
-          Ein einziges, eigenständiges JAR &middot; benötigt <code>Java 8+</code> &middot; ohne Installation, ohne Adminrechte
-        </p>
-        <div class="cta-row download-cta">
-          <a class="btn btn-primary" href="https://github.com/mtanalyze/mtanalyze/releases/latest">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 4v11"/>
-              <path d="M7 11l5 5 5-5"/>
-              <path d="M5 20h14"/>
-            </svg>
-            MT Analyze herunterladen
-          </a>
+        <div class="start-panel">
+          <h2>Herunterladen und starten</h2>
+          <ul class="start-grid">
+            <li>
+              <h3>Ohne Installation</h3>
+              <p>Die App ist eine einzige Datei, die Sie direkt herunterladen und starten.</p>
+            </li>
+            <li>
+              <h3>Auch auf der VDI</h3>
+              <p>Sie läuft auf einem virtuellen Arbeitsplatz ohne Adminrechte. Nötig ist nur eine Java-Laufzeitumgebung ab Version 8.</p>
+            </li>
+            <li>
+              <h3>Offener Quellcode</h3>
+              <p>Ihre Security-Abteilung kann den <a href="https://github.com/mtanalyze/mtanalyze">Quellcode auf GitHub</a> prüfen. SonarQube Cloud analysiert den Code automatisiert.</p>
+            </li>
+          </ul>
+          <div class="cta-row download-cta">
+            <a class="btn btn-primary" href="https://github.com/mtanalyze/mtanalyze/releases/latest">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 4v11"/>
+                <path d="M7 11l5 5 5-5"/>
+                <path d="M5 20h14"/>
+              </svg>
+              MT Analyze herunterladen
+            </a>
+            <a class="btn btn-secondary" href="https://central.sonatype.com/artifact/com.mtanalyze/mtanalyze">
+              Maven Central (Sonatype)
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -646,26 +659,34 @@
             <p>Jeder Einzelposten steht in einer eigenen Zeile &ndash; zum Sortieren, Filtern und Kopieren nach Excel.</p>
           </li>
 
-        </ul>
-      </div>
-    </section>
-
-    <section class="pitch">
-      <div class="container">
-        <div class="pitch-grid">
-          <div class="pitch-item">
+          <li class="tenet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l9 5-9 5-9-5z"/>
+              <path d="M3 12.5l9 5 9-5"/>
+              <path d="M3 17l9 5 9-5"/>
+            </svg>
             <h3>Viele MT-Typen, eine Tabelle</h3>
             <p>Verschiedene Nachrichtentypen stehen harmonisiert nebeneinander, Statements mit einer Zeile je Einzelposten. Weitere Dateien hängen Sie an oder öffnen sie in neuen Tabs.</p>
-          </div>
-          <div class="pitch-item">
+          </li>
+
+          <li class="tenet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5"/>
+              <path d="M15.5 15.5L21 21"/>
+            </svg>
             <h3>Detailansicht zu jeder Zeile</h3>
             <p>Wählen Sie eine Zeile aus, um <strong>Tags</strong>, <strong>Components</strong> und den <strong>Source</strong>-Text zu sehen. Tooltips erklären Tags, Qualifier, Komponenten und Qualifier-Werte mit der Beschreibung aus ISO 15022.</p>
-          </div>
-          <div class="pitch-item">
+          </li>
+
+          <li class="tenet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 5h16l-6 7v6l-4 2v-8z"/>
+            </svg>
             <h3>Gemacht für den Alltag</h3>
             <p>Sortieren und Dropdown-Filter je Spalte, per Rechtsklick kopieren und direkt in Excel einfügen. Helles und dunkles Design.</p>
-          </div>
-        </div>
+          </li>
+
+        </ul>
       </div>
     </section>
 
@@ -697,8 +718,9 @@
     <section class="ref-section contact">
       <div class="container">
         <div class="contact-card">
-          <h2>Fachlicher Austausch</h2>
-          <p>Verbesserungsvorschläge und Fragen zu SWIFT- und Wertpapier-Prozessen sind willkommen.</p>
+          <h2>Fachlicher Austausch und Zusammenarbeit</h2>
+          <p class="contact-intro">Das Tool basiert auf meiner praktischen Erfahrung aus Projekten.</p>
+          <p>Bei Interesse an einer persönlichen Demonstration, einem fachlichen Austausch oder einer projektbezogenen Zusammenarbeit können Sie mich gerne kontaktieren.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="https://www.linkedin.com/in/ralfschwarz">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
