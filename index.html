@@ -94,6 +94,13 @@
     .nav-links { display: flex; gap: 22px; align-items: center; }
     .nav-links a { color: var(--fg-muted); font-size: 15px; }
     .nav-links a:hover { color: var(--fg); text-decoration: none; }
+    .lang-switch {
+      font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .04em;
+      color: var(--fg-muted); background: transparent;
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 3px 9px; cursor: pointer;
+    }
+    .lang-switch:hover { color: var(--fg); border-color: var(--accent); }
 
     /* ------- hero ------- */
     .hero {
@@ -574,6 +581,7 @@
       <nav class="nav-links">
         <a class="gh" href="https://github.com/mtanalyze/mtanalyze">GitHub</a>
         <a class="gh" href="https://central.sonatype.com/artifact/com.mtanalyze/mtanalyze">Maven Central</a>
+        <button type="button" class="lang-switch" id="lang-switch" aria-label="Switch language">EN</button>
       </nav>
     </div>
   </header>
@@ -581,32 +589,32 @@
   <main>
     <section class="hero">
       <div class="container">
-        <h1>Eine App für <span class="accent">SWIFT-Belege</span>.</h1>
+        <h1 data-i18n="h1">Eine App für <span class="accent">SWIFT-Belege</span>.</h1>
       </div>
     </section>
 
     <section class="showcase">
       <div class="container">
         <div class="showcase-frame">
-          <img src="gui.gif" width="1280" height="758" alt="Kurze Animation von MT Analyze: Zwei MT-548-Dateien werden in eine Tabelle gezogen, danach folgen der Detailbereich zur ausgewählten Zeile und die Quelltextansicht">
+          <img data-i18n-alt="alt" src="gui.gif" width="1280" height="758" alt="Kurze Animation von MT Analyze: Zwei MT-548-Dateien werden in eine Tabelle gezogen, danach folgen der Detailbereich zur ausgewählten Zeile und die Quelltextansicht">
         </div>
-        <p class="meta showcase-byline">
+        <p class="meta showcase-byline" data-i18n="byline">
           Ein freies Tool von <a href="https://www.linkedin.com/in/ralfschwarz">Ralf Schwarz</a>, IT Consultant &ndash; Business Analyst für SWIFT und Wertpapier-Prozesse
         </p>
         <div class="start-panel">
-          <h2>Herunterladen und starten</h2>
+          <h2 data-i18n="dlh">Herunterladen und starten</h2>
           <ul class="start-grid">
             <li>
-              <h3>Ohne Installation</h3>
-              <p>Die App ist eine einzige Datei, die Sie direkt herunterladen und starten.</p>
+              <h3 data-i18n="s1h">Ohne Installation</h3>
+              <p data-i18n="s1p">Die App ist eine einzige Datei, die Sie direkt herunterladen und starten.</p>
             </li>
             <li>
-              <h3>Auch auf der VDI</h3>
-              <p>Sie läuft auf einem virtuellen Arbeitsplatz ohne Adminrechte. Nötig ist nur eine Java-Laufzeitumgebung ab Version 8.</p>
+              <h3 data-i18n="s2h">Auch auf der VDI</h3>
+              <p data-i18n="s2p">Sie läuft auf einem virtuellen Arbeitsplatz ohne Adminrechte. Nötig ist nur eine Java-Laufzeitumgebung ab Version 8.</p>
             </li>
             <li>
-              <h3>Offener Quellcode</h3>
-              <p>Ihre Security-Abteilung kann den <a href="https://github.com/mtanalyze/mtanalyze">Quellcode auf GitHub</a> prüfen. SonarQube Cloud analysiert den Code automatisiert.</p>
+              <h3 data-i18n="s3h">Offener Quellcode</h3>
+              <p data-i18n="s3p">Ihre Security-Abteilung kann den <a href="https://github.com/mtanalyze/mtanalyze">Quellcode auf GitHub</a> prüfen. SonarQube Cloud analysiert den Code automatisiert.</p>
             </li>
           </ul>
           <div class="cta-row download-cta">
@@ -616,7 +624,7 @@
                 <path d="M7 11l5 5 5-5"/>
                 <path d="M5 20h14"/>
               </svg>
-              MT Analyze herunterladen
+              <span data-i18n="dlbtn">MT Analyze herunterladen</span>
             </a>
           </div>
         </div>
@@ -631,8 +639,8 @@
               <path d="M12 3l1.6 4.4L18 9l-4.4 1.6L12 15l-1.6-4.4L6 9l4.4-1.6z"/>
               <path d="M18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z"/>
             </svg>
-            <h3>Schneller Überblick</h3>
-            <p>Viele Nachrichten, eine Tabelle, ein Klick zum Detail.</p>
+            <h3 data-i18n="t1h">Schneller Überblick</h3>
+            <p data-i18n="t1p">Viele Nachrichten, eine Tabelle, ein Klick zum Detail.</p>
           </li>
 
           <li class="tenet">
@@ -640,8 +648,8 @@
               <path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/>
               <path d="M20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>
             </svg>
-            <h3>Verständliche Felder</h3>
-            <p>Tooltips erläutern die Felder mit der Beschreibung aus ISO 15022.</p>
+            <h3 data-i18n="t2h">Verständliche Felder</h3>
+            <p data-i18n="t2p">Tooltips erläutern die Felder mit der Beschreibung aus ISO 15022.</p>
           </li>
 
           <li class="tenet">
@@ -651,8 +659,8 @@
               <line x1="3" y1="15" x2="21" y2="15"/>
               <line x1="9" y1="3" x2="9" y2="21"/>
             </svg>
-            <h3>Gezielte Auswertung</h3>
-            <p>Jeder Einzelposten steht in einer eigenen Zeile &ndash; zum Sortieren, Filtern und Kopieren nach Excel.</p>
+            <h3 data-i18n="t3h">Gezielte Auswertung</h3>
+            <p data-i18n="t3p">Jeder Einzelposten steht in einer eigenen Zeile &ndash; zum Sortieren, Filtern und Kopieren nach Excel.</p>
           </li>
 
           <li class="tenet">
@@ -661,8 +669,8 @@
               <path d="M3 12.5l9 5 9-5"/>
               <path d="M3 17l9 5 9-5"/>
             </svg>
-            <h3>Viele MT-Typen, eine Tabelle</h3>
-            <p>Verschiedene Nachrichtentypen stehen harmonisiert nebeneinander, Statements mit einer Zeile je Einzelposten. Weitere Dateien hängen Sie an oder öffnen sie in neuen Tabs.</p>
+            <h3 data-i18n="t4h">Viele MT-Typen, eine Tabelle</h3>
+            <p data-i18n="t4p">Verschiedene Nachrichtentypen stehen harmonisiert nebeneinander, Statements mit einer Zeile je Einzelposten. Weitere Dateien hängen Sie an oder öffnen sie in neuen Tabs.</p>
           </li>
 
           <li class="tenet">
@@ -670,16 +678,16 @@
               <circle cx="10.5" cy="10.5" r="6.5"/>
               <path d="M15.5 15.5L21 21"/>
             </svg>
-            <h3>Detailansicht zu jeder Zeile</h3>
-            <p>Wählen Sie eine Zeile aus, um <strong>Tags</strong>, <strong>Components</strong> und den <strong>Source</strong>-Text zu sehen. Tooltips erklären Tags, Qualifier, Komponenten und Qualifier-Werte mit der Beschreibung aus ISO 15022.</p>
+            <h3 data-i18n="t5h">Detailansicht zu jeder Zeile</h3>
+            <p data-i18n="t5p">Wählen Sie eine Zeile aus, um <strong>Tags</strong>, <strong>Components</strong> und den <strong>Source</strong>-Text zu sehen. Tooltips erklären Tags, Qualifier, Komponenten und Qualifier-Werte mit der Beschreibung aus ISO 15022.</p>
           </li>
 
           <li class="tenet">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 5h16l-6 7v6l-4 2v-8z"/>
             </svg>
-            <h3>Gemacht für den Alltag</h3>
-            <p>Sortieren und Dropdown-Filter je Spalte, per Rechtsklick kopieren und direkt in Excel einfügen. Beträge lassen sich maskieren: Die Ziffern der Felder 19, 36 und 90 werden durch 9 ersetzt, etwa für Tests und Analysen.</p>
+            <h3 data-i18n="t6h">Gemacht für den Alltag</h3>
+            <p data-i18n="t6p">Sortieren und Dropdown-Filter je Spalte, per Rechtsklick kopieren und direkt in Excel einfügen. Beträge lassen sich maskieren: Die Ziffern der Felder 19, 36 und 90 werden durch 9 ersetzt, etwa für Tests und Analysen. Die Oberfläche gibt es auf Deutsch und Englisch, umschaltbar.</p>
           </li>
 
         </ul>
@@ -688,24 +696,24 @@
 
     <section class="ref-section types">
       <div class="container">
-        <h2>Unterstützte Nachrichtentypen</h2>
+        <h2 data-i18n="th">Unterstützte Nachrichtentypen</h2>
         <div class="ref-wrap mt-wrap">
           <table class="mt-table">
             <thead>
-              <tr><th scope="col">Gruppe</th><th scope="col">MT-Typen</th></tr>
+              <tr><th scope="col" data-i18n="c1">Gruppe</th><th scope="col" data-i18n="c2">MT-Typen</th></tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Kauf- und Verkaufsaufträge</th><td>MT <span title="Order to Buy or Sell">502</span></td></tr>
-              <tr><th scope="row">Handelsbestätigungen</th><td>MT <span title="Trade Status Message">509</span>, <span title="Trade Allocation Instruction">514</span>, <span title="Client Confirmation of Purchase or Sale">515</span>, <span title="Trade Confirmation Affirmation">517</span>, <span title="Market-Side Securities Trade Confirmation">518</span></td></tr>
-              <tr><th scope="row">Transaktionsverarbeitung</th><td>MT <span title="Transaction Processing Command">530</span></td></tr>
-              <tr><th scope="row">Wertpapieraufstellungen</th><td>MT <span title="Statement of Holdings">535</span>, <span title="Statement of Transactions">536</span>, <span title="Statement of Pending Transactions">537</span></td></tr>
-              <tr><th scope="row">Settlement-Instruktionen</th><td>MT <span title="Receive Free">540</span>, <span title="Receive Against Payment">541</span>, <span title="Deliver Free">542</span>, <span title="Deliver Against Payment">543</span></td></tr>
-              <tr><th scope="row">Settlement-Bestätigungen</th><td>MT <span title="Receive Free Confirmation">544</span>, <span title="Receive Against Payment Confirmation">545</span>, <span title="Deliver Free Confirmation">546</span>, <span title="Deliver Against Payment Confirmation">547</span></td></tr>
-              <tr><th scope="row">Settlement-Status</th><td>MT <span title="Settlement Status and Processing Advice">548</span></td></tr>
-              <tr><th scope="row">Triparty-Agent</th><td>MT <span title="Triparty Collateral Instruction">527</span>, <span title="Triparty Collateral Status and Processing Advice">558</span>, <span title="Triparty Collateral and Exposure Statement">569</span></td></tr>
-              <tr><th scope="row">Corporate Actions</th><td>MT <span title="Corporate Action Notification">564</span>, <span title="Corporate Action Instruction">565</span>, <span title="Corporate Action Confirmation">566</span>, <span title="Corporate Action Status and Processing Advice">567</span>, <span title="Corporate Action Narrative">568</span></td></tr>
-              <tr><th scope="row">Settlement-Allegement</th><td>MT <span title="Settlement Allegement">578</span></td></tr>
-              <tr><th scope="row">Kontoauszüge</th><td>MT <span title="Customer Statement">940</span>, <span title="Statement Message">950</span></td></tr>
+              <tr><th scope="row" data-i18n="r0">Kauf- und Verkaufsaufträge</th><td>MT <span title="Order to Buy or Sell">502</span></td></tr>
+              <tr><th scope="row" data-i18n="r1">Handelsbestätigungen</th><td>MT <span title="Trade Status Message">509</span>, <span title="Trade Allocation Instruction">514</span>, <span title="Client Confirmation of Purchase or Sale">515</span>, <span title="Trade Confirmation Affirmation">517</span>, <span title="Market-Side Securities Trade Confirmation">518</span></td></tr>
+              <tr><th scope="row" data-i18n="r2">Transaktionsverarbeitung</th><td>MT <span title="Transaction Processing Command">530</span></td></tr>
+              <tr><th scope="row" data-i18n="r3">Wertpapieraufstellungen</th><td>MT <span title="Statement of Holdings">535</span>, <span title="Statement of Transactions">536</span>, <span title="Statement of Pending Transactions">537</span></td></tr>
+              <tr><th scope="row" data-i18n="r4">Settlement-Instruktionen</th><td>MT <span title="Receive Free">540</span>, <span title="Receive Against Payment">541</span>, <span title="Deliver Free">542</span>, <span title="Deliver Against Payment">543</span></td></tr>
+              <tr><th scope="row" data-i18n="r5">Settlement-Bestätigungen</th><td>MT <span title="Receive Free Confirmation">544</span>, <span title="Receive Against Payment Confirmation">545</span>, <span title="Deliver Free Confirmation">546</span>, <span title="Deliver Against Payment Confirmation">547</span></td></tr>
+              <tr><th scope="row" data-i18n="r6">Settlement-Status</th><td>MT <span title="Settlement Status and Processing Advice">548</span></td></tr>
+              <tr><th scope="row" data-i18n="r7">Triparty-Agent</th><td>MT <span title="Triparty Collateral Instruction">527</span>, <span title="Triparty Collateral Status and Processing Advice">558</span>, <span title="Triparty Collateral and Exposure Statement">569</span></td></tr>
+              <tr><th scope="row" data-i18n="r8">Corporate Actions</th><td>MT <span title="Corporate Action Notification">564</span>, <span title="Corporate Action Instruction">565</span>, <span title="Corporate Action Confirmation">566</span>, <span title="Corporate Action Status and Processing Advice">567</span>, <span title="Corporate Action Narrative">568</span></td></tr>
+              <tr><th scope="row" data-i18n="r9">Settlement-Allegement</th><td>MT <span title="Settlement Allegement">578</span></td></tr>
+              <tr><th scope="row" data-i18n="r10">Kontoauszüge</th><td>MT <span title="Customer Statement">940</span>, <span title="Statement Message">950</span></td></tr>
             </tbody>
           </table>
         </div>
@@ -714,15 +722,15 @@
     <section class="ref-section contact">
       <div class="container">
         <div class="contact-card">
-          <h2>Fachlicher Austausch und Zusammenarbeit</h2>
-          <p class="contact-intro">Das Tool basiert auf meiner praktischen Erfahrung aus Projekten.</p>
-          <p>Bei Interesse an einer persönlichen Demonstration, einem fachlichen Austausch oder einer projektbezogenen Zusammenarbeit können Sie mich gerne kontaktieren.</p>
+          <h2 data-i18n="ch">Fachlicher Austausch und Zusammenarbeit</h2>
+          <p class="contact-intro" data-i18n="ci">Das Tool basiert auf meiner praktischen Erfahrung aus Projekten.</p>
+          <p data-i18n="cp">Bei Interesse an einer persönlichen Demonstration, einem fachlichen Austausch oder einer projektbezogenen Zusammenarbeit können Sie mich gerne kontaktieren.</p>
           <div class="cta-row">
             <a class="btn btn-primary" href="https://www.linkedin.com/in/ralfschwarz">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/>
               </svg>
-              Auf LinkedIn vernetzen
+              <span data-i18n="li">Auf LinkedIn vernetzen</span>
             </a>
             <a class="btn btn-secondary" href="mailto:info@mtanalyze.com">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -732,7 +740,7 @@
               info@mtanalyze.com
             </a>
           </div>
-          <p class="contact-note">Ideen zum Tool gerne auch als <a href="https://github.com/mtanalyze/mtanalyze/issues">Issue auf GitHub</a>.</p>
+          <p class="contact-note" data-i18n="cn">Ideen zum Tool gerne auch als <a href="https://github.com/mtanalyze/mtanalyze/issues">Issue auf GitHub</a>.</p>
         </div>
       </div>
     </section>
@@ -741,7 +749,7 @@
   <footer>
     <div class="container">
       <div class="foot-inner">
-        <div>
+        <div data-i18n="copy">
           &copy; 2026 <a href="https://www.linkedin.com/in/ralfschwarz">Ralf Schwarz</a>.
           Lizenziert unter der <a href="https://github.com/mtanalyze/mtanalyze/blob/main/LICENSE">Apache License 2.0</a>.
         </div>
@@ -752,23 +760,111 @@
               <path d="M5 10a9 9 0 0 1 9 9h-3a6 6 0 0 0-6-6v-3z"/>
               <circle cx="6.5" cy="17.5" r="2.2"/>
             </svg>
-            Release-Updates (Atom)
+            <span data-i18n="atom">Release-Updates (Atom)</span>
           </a>
           <span class="foot-sep">&middot;</span>
           <a href="https://github.com/mtanalyze/mtanalyze">GitHub</a>
           <span class="foot-sep">&middot;</span>
-          <a href="https://github.com/mtanalyze/mtanalyze/issues">Fehler melden</a>
+          <a href="https://github.com/mtanalyze/mtanalyze/issues" data-i18n="bug">Fehler melden</a>
           <span class="foot-sep">&middot;</span>
-          <a href="impressum.html">Impressum</a>
+          <a href="impressum.html" data-i18n="imp">Impressum</a>
           <span class="foot-sep">&middot;</span>
-          <a href="datenschutz.html">Datenschutz</a>
+          <a href="datenschutz.html" data-i18n="dsg">Datenschutz</a>
         </div>
       </div>
-      <p class="trademark">
+      <p class="trademark" data-i18n="tm">
         SWIFT ist eine eingetragene Marke der S.W.I.F.T. SCRL. MT Analyze ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zur S.W.I.F.T. SCRL.
       </p>
     </div>
   </footer>
 
+  <script>
+  (function () {
+    var EN = {
+  "h1": "An app for <span class=\"accent\">SWIFT messages</span>.",
+  "byline": "A free tool by <a href=\"https://www.linkedin.com/in/ralfschwarz\">Ralf Schwarz</a>, IT Consultant &ndash; Business Analyst for SWIFT and securities processes",
+  "dlh": "Download and start",
+  "s1h": "No installation",
+  "s1p": "The app is a single file that you download and start directly.",
+  "s2h": "Works on VDI too",
+  "s2p": "It runs on a virtual desktop without admin rights. All you need is a Java runtime, version 8 or later.",
+  "s3h": "Open source",
+  "s3p": "Your security department can review the <a href=\"https://github.com/mtanalyze/mtanalyze\">source code on GitHub</a>. SonarQube Cloud analyzes the code automatically.",
+  "dlbtn": "Download MT Analyze",
+  "t1h": "Quick overview",
+  "t1p": "Many messages, one table, one click to the detail.",
+  "t2h": "Understandable fields",
+  "t2p": "Tooltips explain the fields with the description from ISO 15022.",
+  "t3h": "Targeted analysis",
+  "t3p": "Each individual item has its own row &ndash; to sort, filter and copy to Excel.",
+  "t4h": "Many MT types, one table",
+  "t4p": "Different message types sit side by side in a harmonized form, statements with one row per item. Attach further files or open them in new tabs.",
+  "t5h": "Detail view for every row",
+  "t5p": "Select a row to see <strong>Tags</strong>, <strong>Components</strong> and the <strong>Source</strong> text. Tooltips explain tags, qualifiers, components and qualifier values with the description from ISO 15022.",
+  "t6h": "Made for everyday use",
+  "t6p": "Sort and dropdown filter per column, copy with right-click and paste straight into Excel. Amounts can be masked: the digits of fields 19, 36 and 90 are replaced by 9, for example for tests and analyses. The interface is available in German and English, switchable.",
+  "th": "Supported message types",
+  "c1": "Group",
+  "c2": "MT types",
+  "r0": "Buy and sell orders",
+  "r1": "Trade confirmations",
+  "r2": "Transaction processing",
+  "r3": "Securities statements",
+  "r4": "Settlement instructions",
+  "r5": "Settlement confirmations",
+  "r6": "Settlement status",
+  "r7": "Triparty agent",
+  "r8": "Corporate actions",
+  "r9": "Settlement allegement",
+  "r10": "Account statements",
+  "ch": "Professional exchange and collaboration",
+  "ci": "The tool is based on my practical experience from projects.",
+  "cp": "If you are interested in a personal demonstration, a professional exchange or project-based collaboration, feel free to contact me.",
+  "li": "Connect on LinkedIn",
+  "cn": "Ideas for the tool are also welcome as an <a href=\"https://github.com/mtanalyze/mtanalyze/issues\">issue on GitHub</a>.",
+  "atom": "Release updates (Atom)",
+  "bug": "Report a bug",
+  "imp": "Legal notice (German)",
+  "dsg": "Privacy policy (German)",
+  "tm": "SWIFT is a registered trademark of S.W.I.F.T. SCRL. MT Analyze is an independent open-source project and is not affiliated with S.W.I.F.T. SCRL.",
+  "copy": "&copy; 2026 <a href=\"https://www.linkedin.com/in/ralfschwarz\">Ralf Schwarz</a>. Licensed under the <a href=\"https://github.com/mtanalyze/mtanalyze/blob/main/LICENSE\">Apache License 2.0</a>."
+};
+    var META = {
+      de: { title: document.title, desc: document.querySelector('meta[name="description"]').content,
+            ogd: document.querySelector('meta[property="og:description"]').content },
+      en: { title: 'MT Analyze \u2014 An app for SWIFT messages',
+            desc: 'MT Analyze is an app for SWIFT messages: many messages of different MT types, harmonized in one table.',
+            ogd: 'An app for SWIFT messages.' }
+    };
+    var nodes = Array.prototype.slice.call(document.querySelectorAll('[data-i18n]'));
+    var img = document.querySelector('[data-i18n-alt]');
+    var altDe = img.getAttribute('alt');
+    var altEn = "Short animation of MT Analyze: two MT 548 files are dragged into a table, followed by the detail area for the selected row and the source text view";
+    var btn = document.getElementById('lang-switch');
+    nodes.forEach(function (el) { el._de = el.innerHTML; });
+    function apply(lang) {
+      document.documentElement.lang = lang;
+      nodes.forEach(function (el) { el.innerHTML = lang === 'en' ? EN[el.getAttribute('data-i18n')] : el._de; });
+      img.setAttribute('alt', lang === 'en' ? altEn : altDe);
+      document.title = META[lang].title;
+      document.querySelector('meta[name="description"]').content = META[lang].desc;
+      document.querySelector('meta[property="og:description"]').content = META[lang].ogd;
+      btn.textContent = lang === 'en' ? 'DE' : 'EN';
+      btn.setAttribute('aria-label', lang === 'en' ? 'Auf Deutsch umschalten' : 'Switch to English');
+    }
+    var lang = null;
+    try { lang = localStorage.getItem('lang'); } catch (e) {}
+    if (lang !== 'de' && lang !== 'en') {
+      var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'de';
+      lang = /^de/i.test(nav) ? 'de' : 'en';
+    }
+    if (lang === 'en') apply('en'); else { btn.textContent = 'EN'; btn.setAttribute('aria-label', 'Switch to English'); }
+    btn.addEventListener('click', function () {
+      lang = document.documentElement.lang === 'en' ? 'de' : 'en';
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+      apply(lang);
+    });
+  })();
+  </script>
 </body>
 </html>
